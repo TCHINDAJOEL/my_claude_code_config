@@ -1,192 +1,176 @@
-# Everything Claude Code
+# Everything Claude Code - Laravel Backend Edition
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![PHP](https://img.shields.io/badge/-PHP-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/-Laravel-FF2D20?logo=laravel&logoColor=white)
 
-Production-ready agents, skills, hooks, commands, rules, and MCP configurations for Claude Code.
+Production-ready Claude Code configurations optimized for **Laravel backend development** with MVC architecture, RESTful APIs, and best practices.
 
 ---
 
-## Cross-Platform Support
+## Laravel-Specific Features
 
-This plugin fully supports **Windows, macOS, and Linux**. All hooks and scripts are written in Node.js for maximum compatibility.
+This configuration includes comprehensive support for Laravel development:
 
-### Package Manager Detection
+### Agents
+- **laravel-reviewer** - Code review for Laravel best practices, security, N+1 queries
+- **laravel-architect** - System design, MVC architecture, scalability planning
+- **laravel-api-designer** - RESTful API design, request/response contracts
 
-The plugin automatically detects your preferred package manager (npm, pnpm, yarn, or bun) with the following priority:
+### Skills
+- **laravel-patterns/** - Service layer, Repository pattern, Eloquent best practices
+- **laravel-api/** - API Resources, Form Requests, authentication, rate limiting
+- **laravel-testing/** - PHPUnit, Feature tests, factories, TDD workflow
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Project config**: `.claude/package-manager.json`
-3. **package.json**: `packageManager` field
-4. **Lock file**: Detection from package-lock.json, yarn.lock, pnpm-lock.yaml, or bun.lockb
-5. **Global config**: `~/.claude/package-manager.json`
-6. **Fallback**: First available package manager
+### Commands
+- `/laravel-test` - TDD workflow for Laravel (PHPUnit)
+- `/laravel-migrate` - Database migrations with best practices
+- `/laravel-review` - Code review with Laravel-specific checks
+- `/laravel-api` - Generate complete RESTful API endpoints
 
-To set your preferred package manager:
+### Rules
+- **laravel-architecture** - MVC+, thin controllers, service layer
+- **laravel-security** - Mass assignment, SQL injection, XSS prevention
+- **laravel-coding-style** - PSR-12, PHP 8.1+ features, naming conventions
+
+### Context
+- **laravel-dev** - Development context for Laravel backend work
+
+---
+
+## Quick Start for Laravel Projects
 
 ```bash
-# Via environment variable
-export CLAUDE_PACKAGE_MANAGER=pnpm
-
-# Via global config
-node scripts/setup-package-manager.js --global pnpm
-
-# Via project config
-node scripts/setup-package-manager.js --project bun
-
-# Detect current setting
-node scripts/setup-package-manager.js --detect
+# Copy Laravel-specific configs to your project
+cp -r agents/laravel-*.md ~/.claude/agents/
+cp -r skills/laravel-*/ ~/.claude/skills/
+cp -r commands/laravel-*.md ~/.claude/commands/
+cp -r rules/laravel-*.md ~/.claude/rules/
+cp contexts/laravel-dev.md ~/.claude/contexts/
 ```
 
-Or use the `/setup-pm` command in Claude Code.
+Or install as a plugin (see Installation section below).
 
 ---
 
 ## What's Inside
 
-This repo is a **Claude Code plugin** - install it directly or copy components manually.
-
 ```
 everything-claude-code/
-|-- .claude-plugin/   # Plugin and marketplace manifests
-|   |-- plugin.json         # Plugin metadata and component paths
-|   |-- marketplace.json    # Marketplace catalog for /plugin marketplace add
+|-- agents/
+|   |-- laravel-reviewer.md      # Laravel code review
+|   |-- laravel-architect.md     # Laravel architecture design
+|   |-- laravel-api-designer.md  # API endpoint design
+|   |-- code-reviewer.md         # General code review
+|   |-- architect.md             # General architecture
+|   |-- ... (other agents)
 |
-|-- agents/           # Specialized subagents for delegation
-|   |-- planner.md           # Feature implementation planning
-|   |-- architect.md         # System design decisions
-|   |-- tdd-guide.md         # Test-driven development
-|   |-- code-reviewer.md     # Quality and security review
-|   |-- security-reviewer.md # Vulnerability analysis
-|   |-- build-error-resolver.md
-|   |-- e2e-runner.md        # Playwright E2E testing
-|   |-- refactor-cleaner.md  # Dead code cleanup
-|   |-- doc-updater.md       # Documentation sync
-|   |-- go-reviewer.md       # Go code review
-|   |-- go-build-resolver.md # Go build error resolution
+|-- skills/
+|   |-- laravel-patterns/        # MVC, Service Layer, Repository
+|   |-- laravel-api/             # RESTful API, Resources, Auth
+|   |-- laravel-testing/         # PHPUnit, Feature tests, TDD
+|   |-- backend-patterns/        # General backend patterns
+|   |-- ... (other skills)
 |
-|-- skills/           # Workflow definitions and domain knowledge
-|   |-- coding-standards/           # Language best practices
-|   |-- backend-patterns/           # API, database, caching patterns
-|   |-- frontend-patterns/          # React, Next.js patterns
-|   |-- continuous-learning/        # Auto-extract patterns from sessions
-|   |-- continuous-learning-v2/     # Instinct-based learning with confidence scoring
-|   |-- iterative-retrieval/        # Progressive context refinement for subagents
-|   |-- strategic-compact/          # Manual compaction suggestions
-|   |-- tdd-workflow/               # TDD methodology
-|   |-- security-review/            # Security checklist
-|   |-- eval-harness/               # Verification loop evaluation
-|   |-- verification-loop/          # Continuous verification
-|   |-- golang-patterns/            # Go idioms and best practices
-|   |-- golang-testing/             # Go testing patterns, TDD, benchmarks
+|-- commands/
+|   |-- laravel-test.md          # /laravel-test - TDD for Laravel
+|   |-- laravel-migrate.md       # /laravel-migrate - Migrations
+|   |-- laravel-review.md        # /laravel-review - Code review
+|   |-- laravel-api.md           # /laravel-api - Generate endpoints
+|   |-- ... (other commands)
 |
-|-- commands/         # Slash commands for quick execution
-|   |-- tdd.md              # /tdd - Test-driven development
-|   |-- plan.md             # /plan - Implementation planning
-|   |-- e2e.md              # /e2e - E2E test generation
-|   |-- code-review.md      # /code-review - Quality review
-|   |-- build-fix.md        # /build-fix - Fix build errors
-|   |-- refactor-clean.md   # /refactor-clean - Dead code removal
-|   |-- learn.md            # /learn - Extract patterns mid-session
-|   |-- checkpoint.md       # /checkpoint - Save verification state
-|   |-- verify.md           # /verify - Run verification loop
-|   |-- setup-pm.md         # /setup-pm - Configure package manager
-|   |-- go-review.md        # /go-review - Go code review
-|   |-- go-test.md          # /go-test - Go TDD workflow
-|   |-- go-build.md         # /go-build - Fix Go build errors
-|   |-- skill-create.md     # /skill-create - Generate skills from git history
-|   |-- instinct-status.md  # /instinct-status - View learned instincts
-|   |-- instinct-import.md  # /instinct-import - Import instincts
-|   |-- instinct-export.md  # /instinct-export - Export instincts
-|   |-- evolve.md           # /evolve - Cluster instincts into skills
+|-- rules/
+|   |-- laravel-architecture.md  # MVC+, thin controllers
+|   |-- laravel-security.md      # Security best practices
+|   |-- laravel-coding-style.md  # PSR-12, PHP 8.1+
+|   |-- security.md              # General security
+|   |-- ... (other rules)
 |
-|-- rules/            # Always-follow guidelines (copy to ~/.claude/rules/)
-|   |-- security.md         # Mandatory security checks
-|   |-- coding-style.md     # Immutability, file organization
-|   |-- testing.md          # TDD, 80% coverage requirement
-|   |-- git-workflow.md     # Commit format, PR process
-|   |-- agents.md           # When to delegate to subagents
-|   |-- performance.md      # Model selection, context management
+|-- contexts/
+|   |-- laravel-dev.md           # Laravel development mode
+|   |-- dev.md                   # General development mode
+|   |-- review.md                # Code review mode
 |
-|-- hooks/            # Trigger-based automations
-|   |-- hooks.json                # All hooks config (PreToolUse, PostToolUse, Stop, etc.)
-|   |-- memory-persistence/       # Session lifecycle hooks
-|   |-- strategic-compact/        # Compaction suggestions
-|
-|-- scripts/          # Cross-platform Node.js scripts
-|   |-- lib/                     # Shared utilities
-|   |   |-- utils.js             # Cross-platform file/path/system utilities
-|   |   |-- package-manager.js   # Package manager detection and selection
-|   |-- hooks/                   # Hook implementations
-|   |   |-- session-start.js     # Load context on session start
-|   |   |-- session-end.js       # Save state on session end
-|   |   |-- pre-compact.js       # Pre-compaction state saving
-|   |   |-- suggest-compact.js   # Strategic compaction suggestions
-|   |   |-- evaluate-session.js  # Extract patterns from sessions
-|   |-- setup-package-manager.js # Interactive PM setup
-|
-|-- tests/            # Test suite
-|   |-- lib/                     # Library tests
-|   |-- hooks/                   # Hook tests
-|   |-- run-all.js               # Run all tests
-|
-|-- contexts/         # Dynamic system prompt injection contexts
-|   |-- dev.md              # Development mode context
-|   |-- review.md           # Code review mode context
-|   |-- research.md         # Research/exploration mode context
-|
-|-- mcp-configs/      # MCP server configurations
-|   |-- mcp-servers.json    # GitHub, Supabase, Vercel, Railway, etc.
+|-- hooks/                       # Trigger-based automations
+|-- scripts/                     # Cross-platform utilities
+|-- tests/                       # Test suite
+|-- mcp-configs/                 # MCP server configurations
 ```
 
 ---
 
-## Ecosystem Tools
+## Laravel Architecture
 
-### Skill Creator
+This configuration enforces the following architecture:
 
-Two ways to generate Claude Code skills from your repository:
-
-#### Option A: Local Analysis (Built-in)
-
-Use the `/skill-create` command for local analysis without external services:
-
-```bash
-/skill-create                    # Analyze current repo
-/skill-create --instincts        # Also generate instincts for continuous-learning
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   │   └── Api/V1/          # Thin controllers (HTTP only)
+│   ├── Requests/            # Form Request validation
+│   └── Resources/           # API response transformers
+├── Services/                # Business logic
+├── Repositories/            # Data access (optional)
+├── Models/                  # Eloquent models
+├── Policies/                # Authorization
+├── Events/                  # Domain events
+├── Listeners/               # Event handlers
+├── Jobs/                    # Queue jobs
+└── Enums/                   # PHP 8.1+ enums
 ```
 
-This analyzes your git history locally and generates SKILL.md files.
+### Key Principles
 
-#### Option B: GitHub App (Advanced)
+1. **Thin Controllers** - Controllers handle HTTP concerns only
+2. **Service Layer** - Business logic in dedicated services
+3. **Form Requests** - All validation in Form Request classes
+4. **API Resources** - Never return Eloquent models directly
+5. **Policies** - Authorization via Laravel Policies
+6. **Eager Loading** - Prevent N+1 queries with `with()`
 
-For advanced features (10k+ commits, auto-PRs, team sharing):
+---
 
-[Install GitHub App](https://github.com/apps/skill-creator) | [ecc.tools](https://ecc.tools)
+## Usage Examples
 
-```bash
-# Comment on any issue:
-/skill-creator analyze
+### Create a New API Endpoint
 
-# Or auto-triggers on push to default branch
+```
+/laravel-api I need a posts endpoint with CRUD and publish action
 ```
 
-Both options create:
-- **SKILL.md files** - Ready-to-use skills for Claude Code
-- **Instinct collections** - For continuous-learning-v2
-- **Pattern extraction** - Learns from your commit history
+This generates:
+- Controller with all CRUD methods
+- Form Requests for validation
+- API Resource for response formatting
+- Routes in api.php
+- Policy for authorization
+- Feature tests
 
-### Continuous Learning v2
+### TDD Workflow
 
-The instinct-based learning system automatically learns your patterns:
-
-```bash
-/instinct-status        # Show learned instincts with confidence
-/instinct-import <file> # Import instincts from others
-/instinct-export        # Export your instincts for sharing
-/evolve                 # Cluster related instincts into skills
+```
+/laravel-test I need a service to handle user registration
 ```
 
-See `skills/continuous-learning-v2/` for full documentation.
+This follows:
+1. Write failing test first
+2. Implement minimal code
+3. Verify tests pass
+4. Check coverage
+
+### Code Review
+
+```
+/laravel-review
+```
+
+Checks for:
+- N+1 query problems
+- Mass assignment vulnerabilities
+- Missing validation
+- Fat controllers
+- Security issues
 
 ---
 
@@ -194,82 +178,71 @@ See `skills/continuous-learning-v2/` for full documentation.
 
 ### Option 1: Install as Plugin (Recommended)
 
-Install as a Claude Code plugin:
-
 ```bash
-# Add this repo as a marketplace
 /plugin marketplace add affaan-m/everything-claude-code
-
-# Install the plugin
 /plugin install everything-claude-code@everything-claude-code
 ```
 
-Or add directly to your `~/.claude/settings.json`:
+### Option 2: Manual Installation
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "everything-claude-code": {
-      "source": {
-        "source": "github",
-        "repo": "affaan-m/everything-claude-code"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
-  }
-}
+```bash
+git clone https://github.com/affaan-m/everything-claude-code.git
+
+# Copy all configs
+cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-claude-code/rules/*.md ~/.claude/rules/
+cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp -r everything-claude-code/skills/* ~/.claude/skills/
+cp everything-claude-code/contexts/*.md ~/.claude/contexts/
 ```
-
-This gives you instant access to all commands, agents, skills, and hooks.
-
-> **Note:** The Claude Code plugin system does not support distributing `rules` via plugins ([upstream limitation](https://code.claude.com/docs/en/plugins-reference)). You need to install rules manually:
->
-> ```bash
-> # Clone the repo first
-> git clone https://github.com/affaan-m/everything-claude-code.git
->
-> # Option A: User-level rules (applies to all projects)
-> cp -r everything-claude-code/rules/* ~/.claude/rules/
->
-> # Option B: Project-level rules (applies to current project only)
-> mkdir -p .claude/rules
-> cp -r everything-claude-code/rules/* .claude/rules/
-> ```
 
 ---
 
-### Option 2: Manual Installation
+## Laravel Commands Reference
 
-If you prefer manual control over what's installed:
+| Command | Description |
+|---------|-------------|
+| `/laravel-test` | TDD workflow with PHPUnit |
+| `/laravel-migrate` | Create migrations safely |
+| `/laravel-review` | Laravel-specific code review |
+| `/laravel-api` | Generate RESTful endpoints |
+
+## Laravel Artisan Quick Reference
 
 ```bash
-# Clone the repo
-git clone https://github.com/affaan-m/everything-claude-code.git
+# Development
+php artisan serve
+php artisan tinker
 
-# Copy agents to your Claude config
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+# Database
+php artisan migrate
+php artisan migrate:fresh --seed
 
-# Copy rules
-cp everything-claude-code/rules/*.md ~/.claude/rules/
+# Code Generation
+php artisan make:model Post -mfs    # Model + Migration + Factory + Seeder
+php artisan make:controller Api/V1/PostController --api
+php artisan make:request Post/StorePostRequest
+php artisan make:resource PostResource
+php artisan make:policy PostPolicy --model=Post
+php artisan make:test Feature/Api/PostControllerTest
 
-# Copy commands
-cp everything-claude-code/commands/*.md ~/.claude/commands/
-
-# Copy skills
-cp -r everything-claude-code/skills/* ~/.claude/skills/
+# Testing
+php artisan test
+php artisan test --coverage
+php artisan test --filter PostControllerTest
 ```
 
-#### Add hooks to settings.json
+---
 
-Copy the hooks from `hooks/hooks.json` to your `~/.claude/settings.json`.
+## Security Checklist
 
-#### Configure MCPs
-
-Copy desired MCP servers from `mcp-configs/mcp-servers.json` to your `~/.claude.json`.
-
-**Important:** Replace `YOUR_*_HERE` placeholders with your actual API keys.
+Before any commit:
+- [ ] No `$guarded = []` (use explicit `$fillable`)
+- [ ] No raw SQL with user input
+- [ ] Validation in Form Requests
+- [ ] Authorization via Policies
+- [ ] No hardcoded credentials
+- [ ] Rate limiting on endpoints
 
 ---
 
@@ -277,56 +250,42 @@ Copy desired MCP servers from `mcp-configs/mcp-servers.json` to your `~/.claude.
 
 ### Agents
 
-Subagents handle delegated tasks with limited scope. Example:
+Specialized subagents for delegation:
 
 ```markdown
 ---
-name: code-reviewer
-description: Reviews code for quality, security, and maintainability
+name: laravel-reviewer
+description: Laravel code review specialist
 tools: ["Read", "Grep", "Glob", "Bash"]
 model: opus
 ---
 
-You are a senior code reviewer...
+You are a senior Laravel developer...
 ```
 
 ### Skills
 
-Skills are workflow definitions invoked by commands or agents:
+Domain knowledge and workflows:
 
 ```markdown
-# TDD Workflow
+# Laravel Patterns
 
-1. Define interfaces first
-2. Write failing tests (RED)
-3. Implement minimal code (GREEN)
-4. Refactor (IMPROVE)
-5. Verify 80%+ coverage
-```
-
-### Hooks
-
-Hooks fire on tool events. Example - warn about console.log:
-
-```json
-{
-  "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\\\.(ts|tsx|js|jsx)$\"",
-  "hooks": [{
-    "type": "command",
-    "command": "#!/bin/bash\ngrep -n 'console\\.log' \"$file_path\" && echo '[Hook] Remove console.log' >&2"
-  }]
-}
+## Service Layer
+- Business logic in Service classes
+- Controllers are thin
+- Dependency injection
 ```
 
 ### Rules
 
-Rules are always-follow guidelines. Keep them modular:
+Always-follow guidelines:
 
-```
-~/.claude/rules/
-  security.md      # No hardcoded secrets
-  coding-style.md  # Immutability, file limits
-  testing.md       # TDD, coverage requirements
+```markdown
+# Laravel Security Rules
+
+## Mass Assignment Protection
+- ALWAYS use explicit $fillable
+- NEVER use $guarded = []
 ```
 
 ---
@@ -334,37 +293,24 @@ Rules are always-follow guidelines. Keep them modular:
 ## Running Tests
 
 ```bash
-# Run all tests
+# Plugin tests
 node tests/run-all.js
 
-# Run individual test files
-node tests/lib/utils.test.js
-node tests/lib/package-manager.test.js
-node tests/hooks/hooks.test.js
+# Laravel tests (in your project)
+php artisan test
+php artisan test --coverage --min=80
 ```
 
 ---
 
-## Important Notes
+## Customization
 
-### Context Window Management
+These configs are starting points. Customize for your project:
 
-**Critical:** Don't enable all MCPs at once. Your 200k context window can shrink to 70k with too many tools enabled.
-
-Rule of thumb:
-- Have 20-30 MCPs configured
-- Keep under 10 enabled per project
-- Under 80 tools active
-
-Use `disabledMcpServers` in project config to disable unused ones.
-
-### Customization
-
-These configs are meant to be adapted. You should:
-1. Start with what resonates
-2. Modify for your stack
-3. Remove what you don't use
-4. Add your own patterns
+1. Adjust coverage thresholds in rules
+2. Add project-specific patterns to skills
+3. Modify Form Request validation rules
+4. Add custom agents for your domain
 
 ---
 
